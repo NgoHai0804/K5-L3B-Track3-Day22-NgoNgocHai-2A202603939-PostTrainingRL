@@ -1,5 +1,4 @@
-# TODO CP4 — slide 93 bài giảng Day 22. Chọn 5 threshold dựa trên kết quả dev.
-# Các threshold (ngưỡng) để trống. Điền số dạng tỷ lệ trước khi lock protocol.
+# CP4 — slide 93 bài giảng Day 22. Chọn 5 threshold dựa trên kết quả dev (results/dev.json).
 # Một checkpoint GRPO hoặc DAPO được nhận khi đạt cả năm điều kiện so với Base.
 # Δ = checkpoint − Base, viết dạng tỷ lệ (3 điểm phần trăm là 0.03).
 # min_delta_pass_at_1:       Δ pass@1 >= ngưỡng, trong [-1, 1]
@@ -9,8 +8,16 @@
 # max_family_drop_pass_at_1: mức giảm pass@1 lớn nhất cho phép ở mỗi họ bài so với Base, trong [0, 1].
 #   Ví dụ 0.05: không họ bài nào được giảm quá 5 điểm phần trăm.
 # Số thập phân dùng dấu chấm.
-min_delta_pass_at_1: null
-min_ci_lower_pass_at_1: null
-min_delta_pass_at_4: null
-min_format_rate: null
-max_family_drop_pass_at_1: null
+#
+# Cơ sở chọn (số đo trên dev, results/dev.json):
+#   Δ pass@1: GRPO +0.4422 (CI 95% [0.3984, 0.4844]); DAPO +0.4406 ([0.3984, 0.4828])
+#   Δ pass@4: GRPO/DAPO +0.1875 (CI [0.13125, 0.24375])
+#   format_rate: Base 0.99375; GRPO/DAPO = 1.0
+#   Mọi họ bài trên dev đều TĂNG pass@1 (không họ nào giảm).
+# Ngưỡng đặt ở mức sàn ý nghĩa (≥ +10 điểm % pass@1, cận dưới CI > +5 điểm %), không bám
+# sát con số dev, để held-out vẫn còn là một phép thử thật.
+min_delta_pass_at_1: 0.10
+min_ci_lower_pass_at_1: 0.05
+min_delta_pass_at_4: 0.05
+min_format_rate: 0.95
+max_family_drop_pass_at_1: 0.05
