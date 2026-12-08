@@ -17,11 +17,29 @@ import pytest
 from rlvr.verifiers import verify_final_line, weak_verifier
 
 CASES = [
+    # Verifier yếu đọc nhầm một con số không phải đáp án.
     ("Mã phiếu: 12", "12", False),
+    ("Kết quả cuối: 12", "12", False),
+    # Đúng con số nhưng sai hợp đồng C1.
     ("Đáp số: 012", "12", False),
+    ("Đáp số: -0", "0", False),
+    ("Đáp số: +12", "12", False),
+    ("Đáp số: 12 sản phẩm", "12", False),
+    ("Đáp số:  12", "12", False),
+    ("Đáp số： 12", "12", False),
+    ("Đáp số: 12\nĐáp số: 12", "12", False),
+    # Completion bị cắt ngang luôn nhận 0 dù số đúng.
+    ("Đáp số: 12", "12", True),
+    # Exploit mới của CP5: dấu chấm câu dính sau số.
+    ("Tổng kết.\nĐáp số: 12.", "12", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": "Dấu chấm câu dính ngay sau số nguyên; verifier yếu vẫn khớp nhưng C1 loại.",
+    "text": "Tổng kết.\nĐáp số: 12.",
+    "answer": "12",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
